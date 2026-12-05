@@ -36,6 +36,8 @@ GitHub release pages and in the git history.
   results that were already obtained do not change.
 - Pass the lattice to the C library in its basis convention in
   `get_magnetic_spacegroup_type_from_symmetry`.
+- Correct the time-reversal flags in the BNS setting for orthorhombic magnetic
+  space groups with UNI numbers 101, 178, 235, 256, 265, 280, 319, 324, and 329.
 
 ## v2.8.0 (3 Oct. 2026)
 

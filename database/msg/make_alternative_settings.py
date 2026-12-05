@@ -269,7 +269,7 @@ def debug():
     # hall_symbol ="P 2ac 2ab'"
     # hall_symbol = "P 2ac' 2ab -1'"  # 61.435
     # hall_symbol = "-P 2 2'"  # 47.252
-    hall_symbol = "P 2' 2'"  # 16.3
+    hall_symbol = "P 2 2'"  # 16.3
 
     mhs = MagneticHallSymbol(hall_symbol)
     ret = get_conjugator_type3(mhs.coset, linears, shifts)
