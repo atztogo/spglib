@@ -3,6 +3,7 @@
 #  - For trigonal space groups with hexagonal settings, anti-translation subscript `I` is substituted with `c` [2].
 #  - Identifier for time-reversal operation is placed on the last: e.g. 1'c -> 1c'
 #  - Anti-translations are expressed with "a", "b", and "c": e.g. 1'I -> 1abc'
+#  - The nine orthorhombic type-III entries in issue #658 follow the BNS setting in Ref. [2].
 # The contexts are organized as
 #   (Hall number) -> (BNS number) -> (Magnetic Hall symbol).
 # The Hall numbers for ITA standard settings are only tabulated.
@@ -166,7 +167,7 @@
   "16.1": P 2 2
   "16.2": P 2 2 1'
   # type-III
-  "16.3": P 2' 2'
+  "16.3": P 2 2'
   # type-IV
   "16.4": P 2 2 1a'
   "16.5": P 2 2 1ab'
@@ -276,7 +277,7 @@
   "27.78": P 2 -2c
   "27.79": P 2 -2c 1'
   # type-III
-  "27.80": P 2' -2c
+  "27.80": P 2' -2c'
   "27.81": P 2 -2c'
   # type-IV
   "27.82": P 2 -2c 1c'
@@ -348,7 +349,7 @@
   "32.135": P 2 -2ab
   "32.136": P 2 -2ab 1'
   # type-III
-  "32.137": P 2' -2ab
+  "32.137": P 2' -2ab'
   "32.138": P 2 -2ab'
   # type-IV
   "32.139": P 2 -2ab 1c'
@@ -375,7 +376,7 @@
   "34.156": P 2 -2n
   "34.157": P 2 -2n 1'
   # type-III
-  "34.158": P 2' -2n
+  "34.158": P 2' -2n'
   "34.159": P 2 -2n'
   # type-IV
   "34.160": P 2 -2n 1a'
@@ -387,7 +388,7 @@
   "35.165": C 2 -2
   "35.166": C 2 -2 1'
   # type-III
-  "35.167": C 2' -2
+  "35.167": C 2' -2'
   "35.168": C 2 -2'
   # type-IV
   "35.169": C 2 -2 1c'
@@ -408,7 +409,7 @@
   "37.180": C 2 -2c
   "37.181": C 2 -2c 1'
   # type-III
-  "37.182": C 2' -2c
+  "37.182": C 2' -2c'
   "37.183": C 2 -2c'
   # type-IV
   "37.184": C 2 -2c 1c'
@@ -462,7 +463,7 @@
   "42.219": F 2 -2
   "42.220": F 2 -2 1'
   # type-III
-  "42.221": F 2' -2
+  "42.221": F 2' -2'
   "42.222": F 2 -2'
   # type-IV
   "42.223": F 2 -2 1abc'
@@ -470,7 +471,7 @@
   "43.224": F 2 -2d
   "43.225": F 2 -2d 1'
   # type-III
-  "43.226": F 2' -2d
+  "43.226": F 2' -2d'
   "43.227": F 2 -2d'
   # type-IV
   "43.228": F 2 -2d 1abc'
@@ -478,7 +479,7 @@
   "44.229": I 2 -2
   "44.230": I 2 -2 1'
   # type-III
-  "44.231": I 2' -2
+  "44.231": I 2' -2'
   "44.232": I 2 -2'
   # type-IV
   "44.233": I 2 -2 1c'

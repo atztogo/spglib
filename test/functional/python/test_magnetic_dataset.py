@@ -102,6 +102,72 @@ def test_ccc2_type4_dataset(ccc2_type4_operations):
     _check_magnetic_spacegroup_type(dataset, lattice, uni_number)
 
 
+@pytest.mark.parametrize(
+    "uni_number, centering, glide",
+    [
+        (101, "P", (0, 0, 0)),  # P2'2'2
+        (178, "P", (0, 0, 0.5)),  # Pc'c2'
+        (235, "P", (0.5, 0.5, 0)),  # Pb'a2'
+        (256, "P", (0.5, 0.5, 0.5)),  # Pn'n2'
+        (265, "C", (0, 0, 0)),  # Cm'm2'
+        (280, "C", (0, 0, 0.5)),  # Cc'c2'
+        (319, "F", (0, 0, 0)),  # Fm'm2'
+        (324, "F", (0.25, 0.25, 0.25)),  # Fd'd2'
+        (329, "I", (0, 0, 0)),  # Im'm2'
+    ],
+)
+def test_orthorhombic_bns_priming(uni_number, centering, glide):
+    """Compare the standard-setting operations with the ISO-MAG BNS table (#658)."""
+    zero = (0, 0, 0)
+    shifts = {
+        "P": [zero],
+        "C": [zero, (0.5, 0.5, 0)],
+        "F": [zero, (0, 0.5, 0.5), (0.5, 0, 0.5), (0.5, 0.5, 0)],
+        "I": [zero, (0.5, 0.5, 0.5)],
+    }
+    # https://iso.byu.edu/magnetic_table_bns.txt
+    if uni_number == 101:
+        representatives = [
+            ((1, 1, 1), zero, 0),
+            ((1, -1, -1), zero, 1),
+            ((-1, 1, -1), zero, 1),
+            ((-1, -1, 1), zero, 0),
+        ]
+    else:
+        representatives = [
+            ((1, 1, 1), zero, 0),
+            ((-1, -1, 1), zero, 1),
+            ((-1, 1, 1), glide, 1),
+            ((1, -1, 1), glide, 0),
+        ]
+    expected = {
+        (tuple(np.diag(diagonal).ravel()), tuple((np.array(t) + shift) % 1), prime)
+        for diagonal, t, prime in representatives
+        for shift in shifts[centering]
+    }
+    symmetry = get_magnetic_symmetry_from_database(uni_number)
+    actual = {
+        (tuple(r.ravel()), tuple(t % 1), prime)
+        for r, t, prime in zip(
+            symmetry["rotations"], symmetry["translations"], symmetry["time_reversals"]
+        )
+    }
+    assert len(symmetry["rotations"]) == len(expected)
+    assert actual == expected
+
+
+@pytest.mark.parametrize("unprimed_axis", [0, 1, 2])
+def test_identify_p222_with_two_primed_axes(unprimed_axis):
+    """Any choice of the unprimed twofold axis identifies BNS 16.3."""
+    rotations = [np.diag(d) for d in [(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)]]
+    time_reversals = [0, 1, 1, 1]
+    time_reversals[1 + unprimed_axis] = 0
+    msg_type = get_magnetic_spacegroup_type_from_symmetry(
+        rotations, np.zeros((4, 3)), time_reversals
+    )
+    assert msg_type.uni_number == 101
+
+
 def _check_magnetic_spacegroup_type(
     dataset: SpglibMagneticDataset, lattice: np.ndarray, uni_number: int
 ):
